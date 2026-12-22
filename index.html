@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Última Campana</title>
+<meta name="description" content="Juego de acción en pixel art con modo historia y duelos en línea.">
+<meta name="theme-color" content="#120e24">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Última Campana">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage"><canvas id="game" width="384" height="216"></canvas><div id="ui"></div></div>
+<div id="controls" hidden>
+  <div id="dpad"><i></i></div>
+  <div id="pads">
+    <button data-k="SWAP" class="sm">Set</button><button data-k="FOCUS" class="sm">Aliento</button>
+    <button data-k="T1" class="t"><b></b></button><button data-k="T2" class="t"><b></b></button><button data-k="T3" class="t"><b></b></button>
+    <button data-k="ATK" class="atk">Golpe</button>
+  </div>
+  <button data-a="pause" id="bpause" aria-label="Pausa">II</button>
+  <button data-a="use" id="buse" hidden>Hablar</button>
+</div>
+<noscript>Este juego necesita JavaScript.</noscript>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
