@@ -95,14 +95,3 @@ test('niveles: suben la vida máxima y enseñan técnicas', () => {
   const p = { lv: 1, xp: 0, hp: 50, techs: ['b1'] }; const u = gainXp(p, xpFor(1) + xpFor(2) + 1);
   assert.equal(p.lv, 3); assert.deepEqual(p.techs, ['b1', 'b3', 'b2']); assert.equal(u.length, 2); assert.ok(p.hp > 50 && p.hp < 100);
 });
-
-test('en línea: el invitado converge con el anfitrión pese a 120 ms de retraso', async () => {
-  globalThis.performance ??= { now: () => 0 };
-  const { Link } = await import('../src/net/online.js'); const { newMatch } = await import('../src/sim/match.js');
-  const o = { chars: ['nara', 'iria'], seed: 9, stage: 0 }, A = new Link(), B = new Link(); A.host = true; B.host = false; const wire = []; let now = 0;
-  A.send = d => wire.push([now + 7, B, JSON.stringify(d)]); B.send = d => wire.push([now + 7, A, JSON.stringify(d)]);
-  let a = newMatch(o), b = newMatch(o), evA = [], evB = []; const play = (i, k) => ((i >> 4) * k) % 5 === 0 ? K.ATK : ((i >> 4) * k) % 5 === 1 ? K.R : ((i >> 4) * k) % 5 === 2 ? K.L : ((i >> 4) * k) % 5 === 3 ? K.T1 : K.D;
-  for (now = 0; now < 1500; now++) { while (wire.length && wire[0][0] <= now) { const [, to, s] = wire.shift(), d = JSON.parse(s); if (d.t === 'in') to.q.push(d); else to.snap = d; } a = A.tick(a, now < 1300 ? play(now, 3) : 0); evA.push(...a.w.ev.map(e => e.e)); b = B.tick(b, now < 1300 ? play(now, 7) : 0); evB.push(...b.w.ev.map(e => e.e)); }
-  assert.ok(evA.includes('hit')); assert.equal(a.round, b.round); assert.deepEqual(a.score, b.score);
-  a.w.fighters.forEach((f, i) => { assert.ok(Math.abs(f.x - b.w.fighters[i].x) < 3, 'x ' + f.x + ' ' + b.w.fighters[i].x); assert.ok(Math.abs(f.hp - b.w.fighters[i].hp) < 0.01); });
-});

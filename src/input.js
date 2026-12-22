@@ -5,7 +5,7 @@ const KEYS = {
   KeyZ: K.ATK, KeyJ: K.ATK, KeyX: K.T1, KeyK: K.T1, KeyC: K.T2, KeyL: K.T2, KeyV: K.T3, KeyI: K.T3, KeyQ: K.SWAP, KeyU: K.SWAP, Space: K.FOCUS, KeyF: K.FOCUS, ShiftLeft: K.RUN, ShiftRight: K.RUN,
 };
 const PAD = { 0: K.U, 1: K.T3, 2: K.ATK, 3: K.T1, 5: K.T2, 4: K.SWAP, 6: K.FOCUS, 7: K.RUN, 12: K.U, 13: K.D, 14: K.L, 15: K.R };
-let kb = 0, touch = 0; const held = new Set(); export const actions = []; // 'use' (interactuar) y 'pause'
+let kb = 0, touch = 0, tapped = 0; /* toques más cortos que un fotograma */ const held = new Set(); export const actions = []; // 'use' (interactuar) y 'pause'
 let padPrev = {};
 export let usingTouch = matchMedia('(pointer: coarse)').matches;
 export const onMode = { f: () => {} };
@@ -35,7 +35,7 @@ export function initInput() {
   pad.addEventListener('pointerdown', e => { pid = e.pointerId; pad.setPointerCapture(pid); mv(e); e.preventDefault(); }); pad.addEventListener('pointermove', e => { if (e.pointerId === pid) mv(e); });
   for (const n of ['pointerup', 'pointercancel']) pad.addEventListener(n, e => { if (e.pointerId === pid) { pid = null; touch &= ~15; knob.style.transform = ''; } });
   for (const b of document.querySelectorAll('[data-k]')) {
-    const v = K[b.dataset.k]; b.addEventListener('pointerdown', e => { touch |= v; b.classList.add('on'); b.setPointerCapture(e.pointerId); e.preventDefault(); });
+    const v = K[b.dataset.k]; b.addEventListener('pointerdown', e => { touch |= v; tapped |= v; b.classList.add('on'); b.setPointerCapture(e.pointerId); e.preventDefault(); });
     for (const n of ['pointerup', 'pointercancel']) b.addEventListener(n, () => { touch &= ~v; b.classList.remove('on'); });
   }
   for (const b of document.querySelectorAll('[data-a]')) b.addEventListener('pointerdown', e => { actions.push(b.dataset.a); e.preventDefault(); });
@@ -46,4 +46,5 @@ export function readInput() {
   if (p) { p.buttons.forEach((b, i) => { if (b.pressed) { g |= PAD[i] || 0; if (!padPrev[i] && i === 9) actions.push('pause'); if (!padPrev[i] && i === 8) actions.push('use'); } padPrev[i] = b.pressed; }); if (p.axes[0] < -0.4) g |= K.L; if (p.axes[0] > 0.4) g |= K.R; if (p.axes[1] > 0.6) g |= K.D; }
   return kb | touch | g;
 }
-export function clearInput() { held.clear(); kb = 0; touch = 0; actions.length = 0; }
+export const readTouch = () => { const v = touch | tapped; tapped = 0; return v; };
+export function clearInput() { held.clear(); kb = 0; touch = tapped = 0; actions.length = 0; }

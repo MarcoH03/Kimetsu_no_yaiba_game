@@ -12,6 +12,21 @@ Es un juego original: personajes, mundo, historia, gráficos y música son propi
 - **En iPhone:** abre el enlace en Safari → Compartir → *Añadir a pantalla de inicio*. Se abre a pantalla completa y funciona sin conexión (salvo los duelos en línea).
 - **En local:** `npm start` y abre `http://localhost:8080`.
 
+### Duelos
+
+| Acción | Un jugador / en línea | Jugador 1 | Jugador 2 |
+|---|---|---|---|
+| Moverse (arriba = al fondo, abajo = hacia la pantalla) | W A S D o flechas | W A S D | Flechas |
+| Saltar | Espacio | Espacio | Mayús derecha o 0 |
+| Golpe / golpe fuerte | J / K | F / G | , / . (o 1 / 2) |
+| Guardia | L | H | - (o 3) |
+| Impulso | Mayús o doble toque | Mayús izquierda | Intro |
+| Recuperar el aliento | I | R | M (o 5) |
+
+Las técnicas empiezan por Guardia, siguen con direcciones y acaban en un golpe: por ejemplo `L → J`. Cuanto más fuertes, más largas. Mantener el último botón las carga. La lista de tu personaje está al pie de la pantalla y en la pausa (Esc).
+
+### Historia
+
 | Acción | Teclado | Táctil |
 |---|---|---|
 | Moverse / correr | ← → (o A D) / doble toque o Mayús | Cruceta / doble toque |
@@ -28,7 +43,8 @@ También funciona con mando.
 
 | Carpeta | Contenido |
 |---|---|
-| `src/sim/` | Reglas de combate, sin gráficos. Estado en JSON, determinista |
+| `src/duel/` | Duelos: personajes, reglas con profundidad, controles, escena y dibujo |
+| `src/sim/` | Reglas de combate de la historia, sin gráficos. Estado en JSON, determinista |
 | `src/art/` | Sprites, retratos, escenarios y efectos generados por código |
 | `src/story/` | Capítulos, misiones, objetos y lugares, como datos |
 | `src/net/` | Conexión directa entre jugadores |

@@ -24,13 +24,30 @@
 | Niveles unidos por escenas; repetir anteriores | Hecho |
 | Retratos grandes con expresiones | Hecho |
 
+## Versión 2: duelos con profundidad
+
+Todo el contenido (personajes, técnicas, escenarios, dibujos) es original.
+
+| Pedido | Estado |
+|---|---|
+| Priorizar jugador contra jugador en Mac y PC | Hecho: en línea, dos en un teclado, contra la máquina y práctica. Admite mandos |
+| Sprites menos cuadrados | Hecho: 5 personajes, unos 80 px de alto, contorno propio, luz y sombra por pieza |
+| Moverse hacia la pantalla y hacia el fondo; saltar con botón | Hecho: los golpes también tienen profundidad, apartarse los esquiva |
+| Técnicas por combinación, más largas cuanto más fuertes | Hecho: 5 por personaje, de 3 a 6 pulsaciones, empezando siempre por Guardia |
+| Escenarios con profundidad; el básico, un dojo | Hecho: 5, con capas, suelo en perspectiva y elementos en movimiento |
+| Barras al estilo de los juegos de pelea modernos | Hecho: retrato, vida, aliento, Resonancia y rondas |
+| Ilustraciones grandes con más detalle | Hecho: selección, presentación y técnica final |
+| Llevar escenarios y sprites nuevos a la historia | Pendiente: la historia usa aún el motor de la versión 1 |
+
+Código en `src/duel/`: `moves.js` (datos de personajes y técnicas), `sim.js` (reglas y rival), `keys.js` (teclas), `scene.js` (partida), `art/` (dibujo).
+
 ## Siguientes pasos
 
-1. **Pulido con tus pruebas:** dificultad, tamaño de botones, ritmo.
-2. **Más historia:** capítulo 4, «La campana sumergida», y nuevas zonas.
-3. **Timbre Eco** y más técnicas por héroe.
-4. **Más duelos:** nuevos personajes, jefes jugables, 2 contra 2 y cooperativo.
-5. **Conexión difícil:** añadir un servidor de relevo (TURN) si alguna red bloquea la conexión directa.
+1. **Ajustes con tus pruebas:** ritmo, daño, teclas y secuencias.
+2. **Más personajes y escenarios** para el duelo.
+3. **Historia con el motor nuevo:** mismos sprites, profundidad y variaciones de los escenarios.
+4. **Controles táctiles** pensados para las combinaciones.
+5. **Conexión difícil:** servidor de relevo (TURN) si alguna red bloquea la conexión directa.
 
 ## Cómo funciona el multijugador con GitHub Pages
 

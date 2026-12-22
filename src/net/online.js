@@ -1,9 +1,9 @@
 // Multijugador sin servidor propio: WebRTC directo entre dos navegadores (PeerJS solo los presenta).
 // El anfitrión manda: simula y envía el estado. El invitado predice su jugada en local y,
 // cuando llega el estado real, rebobina y vuelve a aplicar sus entradas pendientes.
-import { stepMatch } from '../sim/match.js';
-const PREFIX = 'ultima-campana-1-', ABC = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
-export const VERSION = 1;
+import { stepDuel as stepMatch } from '../duel/sim.js';
+const PREFIX = 'ultima-campana-2-', ABC = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+export const VERSION = 2;
 export const makeCode = () => [...crypto.getRandomValues(new Uint8Array(5))].map(v => ABC[v % ABC.length]).join('');
 
 function loadPeer() { return window.Peer ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'vendor/peerjs.min.js'; s.onload = ok; s.onerror = () => no(new Error('No se pudo cargar el módulo en línea.')); document.head.append(s); }); }
